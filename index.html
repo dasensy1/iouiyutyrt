@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Абай Pizza — Вкус, который объединяет</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent:#ff3b3b;
+      --accent-dark:#c22f2f;
+      --bg:#fff8f5;
+      --text:#222;
+      --muted:#666;
+      --radius:18px;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      scroll-behavior:smooth;
+    }
+
+    header{
+      position:fixed;
+      top:0;left:0;right:0;
+      background:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 40px;
+      box-shadow:0 2px 12px rgba(0,0,0,0.08);
+      z-index:1000;
+    }
+    .logo{
+      font-weight:700;
+      font-size:26px;
+      color:var(--accent);
+    }
+    nav a{
+      margin-left:24px;
+      text-decoration:none;
+      color:var(--text);
+      font-weight:500;
+      transition:.25s;
+    }
+    nav a:hover{color:var(--accent);}
+    
+    .hero{
+      background:url('https://images.unsplash.com/photo-1601924582971-c9d2b8a4f4b3?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      height:90vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      position:relative;
+    }
+    .hero::after{
+      content:'';
+      position:absolute;inset:0;
+      background:rgba(0,0,0,0.55);
+    }
+    .hero-content{
+      position:relative;
+      z-index:1;
+      max-width:700px;
+      animation:fadeIn 1.5s ease forwards;
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+    .hero h1{
+      font-size:48px;
+      margin-bottom:16px;
+      font-weight:700;
+    }
+    .hero p{
+      font-size:20px;
+      color:#eee;
+      margin-bottom:28px;
+    }
+    .btn{
+      background:var(--accent);
+      color:#fff;
+      padding:14px 26px;
+      border-radius:var(--radius);
+      font-weight:600;
+      text-decoration:none;
+      transition:.3s;
+    }
+    .btn:hover{background:var(--accent-dark);}
+
+    section{
+      max-width:1200px;
+      margin:0 auto;
+      padding:90px 24px;
+    }
+    h2{
+      text-align:center;
+      font-size:32px;
+      margin-bottom:40px;
+      color:var(--accent);
+    }
+
+    /* меню */
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+    .card{
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:0 8px 18px rgba(0,0,0,0.08);
+      overflow:hidden;
+      transition:transform .3s, box-shadow .3s;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 10px 22px rgba(0,0,0,0.12);
+    }
+    .card img{
+      width:100%;
+      height:210px;
+      object-fit:cover;
+    }
+    .card-content{
+      padding:18px 22px;
+    }
+    .card-content h3{
+      font-size:20px;
+      margin-bottom:8px;
+      color:var(--text);
+    }
+    .card-content p{
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.5;
+    }
+
+    /* заказ */
+    form{
+      max-width:500px;
+      margin:0 auto;
+      background:#fff;
+      padding:40px 30px;
+      border-radius:var(--radius);
+      box-shadow:0 8px 18px rgba(0,0,0,0.1);
+    }
+    label{display:block;margin-bottom:8px;font-weight:600;}
+    input,textarea{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid #ddd;
+      border-radius:var(--radius);
+      margin-bottom:16px;
+      font-size:15px;
+      transition:border-color .2s;
+    }
+    input:focus,textarea:focus{border-color:var(--accent);outline:none;}
+    .order-btn{
+      width:100%;
+      padding:14px;
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      border-radius:var(--radius);
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:.3s;
+    }
+    .order-btn:hover{background:var(--accent-dark);}
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#777;
+      background:#fff;
+      box-shadow:0 -2px 12px rgba(0,0,0,0.05);
+    }
+
+    /* адаптив */
+    @media(max-width:600px){
+      .hero h1{font-size:36px;}
+      .hero p{font-size:17px;}
+      header{padding:14px 20px;}
+      nav a{margin-left:14px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Абай Pizza</div>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#order">Заказать</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Абай Pizza — вкус, который объединяет</h1>
+      <p>Приготовлено с любовью из лучших ингредиентов. Закажи прямо сейчас и почувствуй вкус Италии в Казахстане!</p>
+      <a href="#menu" class="btn">Посмотреть меню</a>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2>Наше меню</h2>
+    <div class="menu-grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be47?auto=format&fit=crop&w=900&q=80" alt="Маргарита">
+        <div class="card-content">
+          <h3>Маргарита</h3>
+          <p>Классическая пицца с томатным соусом, моцареллой и свежим базиликом.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601924811651-6c64e2f0b88e?auto=format&fit=crop&w=900&q=80" alt="Пепперони">
+        <div class="card-content">
+          <h3>Пепперони</h3>
+          <p>Пикантная колбаса, сыр и насыщенный вкус, который не забывается.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601924928353-3a7b07b86d8d?auto=format&fit=crop&w=900&q=80" alt="4 сыра">
+        <div class="card-content">
+          <h3>4 Сыра</h3>
+          <p>Моцарелла, горгонзола, пармезан и чеддер — рай для любителей сыра.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601924582971-c9d2b8a4f4b3?auto=format&fit=crop&w=900&q=80" alt="Гавайская">
+        <div class="card-content">
+          <h3>Гавайская</h3>
+          <p>Курица, ананас, сыр и нежный соус — баланс сладкого и солёного.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2>Сделать заказ</h2>
+    <form id="orderForm">
+      <label for="name">Имя</label>
+      <input id="name" name="name" placeholder="Ваше имя" required>
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="example@mail.com" required>
+      <label for="comment">Комментарий</label>
+      <textarea id="comment" name="comment" rows="3" placeholder="Комментарий к заказу..."></textarea>
+      <button type="submit" class="order-btn">Отправить заказ</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 Абай Pizza — Настоящая итальянская пицца в Казахстане
+  </footer>
+
+  <script>
+    document.getElementById("orderForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      alert("Спасибо за заказ! Мы скоро свяжемся с вами ❤️");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
